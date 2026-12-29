@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اِخْتِبَارُ مُصْطَلَحَاتِ الرِّيَاضِيَّاتِ — ثَانِي مُتَوَسِّط</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",Arial,sans-serif;
+background:radial-gradient(1100px 600px at 85% -10%,#1d6b4a 0%,transparent 55%),radial-gradient(900px 700px at -10% 110%,#7a5b12 0%,transparent 50%),linear-gradient(165deg,#07271a 0%,#0a3a27 55%,#062016 100%);
+color:#f2f7f3;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sym{position:absolute;font-weight:800;color:rgba(255,255,255,.10);animation:floaty linear infinite;will-change:transform}
+@keyframes floaty{0%{transform:translateY(110vh) rotate(0deg)}100%{transform:translateY(-15vh) rotate(340deg)}}
+.wrap{position:relative;z-index:1;width:100%;max-width:600px;margin:0 auto;padding:18px 14px 40px;perspective:1200px}
+.screen{animation:screenIn .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(26px) rotateX(7deg)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+.hero{text-align:center;padding:14px 6px 6px;transform-style:preserve-3d}
+.badge{display:inline-block;background:linear-gradient(180deg,#ffd95e,#e0a91c);color:#4a3503;font-weight:900;
+padding:5px 18px;border-radius:999px;font-size:15px;box-shadow:0 4px 0 #9a720d,0 10px 22px rgba(0,0,0,.35)}
+h1{font-size:34px;line-height:1.65;margin:12px 0 2px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.45)}
+.sub{color:#bfe3cf;font-size:17px;line-height:1.9;margin:0 0 20px}
+.menu{display:flex;flex-direction:column;gap:16px;transform-style:preserve-3d}
+.ch-card{position:relative;border:0;width:100%;text-align:right;font:inherit;cursor:pointer;color:#fff;
+border-radius:22px;padding:18px 18px 16px;display:flex;align-items:center;gap:14px;
+transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease;
+animation:cardIn .6s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) rotateX(-24deg)}to{opacity:1;transform:none}}
+.ch-card::after{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%);pointer-events:none}
+.ch-card:active{transform:translateY(5px)!important}
+.ch-ico{flex:0 0 auto;width:58px;height:58px;border-radius:17px;background:rgba(255,255,255,.20);
+display:flex;align-items:center;justify-content:center;transform:translateZ(34px);
+box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 8px 16px rgba(0,0,0,.30)}
+.ch-ico svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ch-txt{flex:1;transform:translateZ(24px)}
+.ch-name{display:block;font-size:19px;font-weight:900;line-height:1.75}
+.ch-best{display:block;font-size:14.5px;color:rgba(255,255,255,.88);line-height:1.7}
+.ch-cnt{flex:0 0 auto;background:rgba(0,0,0,.28);border-radius:999px;padding:5px 15px;font-weight:900;font-size:15px;transform:translateZ(30px)}
+.c0{background:linear-gradient(145deg,#2e9e63,#14663c);box-shadow:0 8px 0 #0b4427,0 22px 34px rgba(0,0,0,.45)}
+.c1{background:linear-gradient(145deg,#2f7fd0,#174f8f);box-shadow:0 8px 0 #0e3560,0 22px 34px rgba(0,0,0,.45)}
+.c2{background:linear-gradient(145deg,#8b5cf6,#5b32b8);box-shadow:0 8px 0 #3c207e,0 22px 34px rgba(0,0,0,.45)}
+.c3{background:linear-gradient(145deg,#e08a1e,#a35c08);box-shadow:0 8px 0 #6e3e04,0 22px 34px rgba(0,0,0,.45)}
+.c4{background:linear-gradient(145deg,#d94f70,#9c2547);box-shadow:0 8px 0 #671831,0 22px 34px rgba(0,0,0,.45)}
+.cAll{background:linear-gradient(145deg,#f0b429,#c47f0a);color:#3d2a02;box-shadow:0 9px 0 #7c5205,0 26px 40px rgba(0,0,0,.5)}
+.cAll .ch-best{color:rgba(61,42,2,.85)}.cAll .ch-ico{background:rgba(255,255,255,.35)}.cAll .ch-ico svg{stroke:#3d2a02}
+.cAll .ch-cnt{background:rgba(61,42,2,.85);color:#ffd95e}
+.hint{text-align:center;color:#9fd0b4;font-size:15.5px;line-height:1.9;margin:20px 0 0}
+.panel{background:linear-gradient(180deg,#ffffff,#f2f8f4);color:#17301f;border-radius:26px;
+padding:22px 18px 26px;box-shadow:0 10px 0 rgba(0,0,0,.22),0 30px 50px rgba(0,0,0,.45);transform-style:preserve-3d}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:#e7f3ec;color:#14663c;border-radius:999px;padding:4px 14px;font-weight:900;font-size:15px;
+box-shadow:inset 0 -3px 0 rgba(20,102,60,.18)}
+.chip.gold{background:#fdf0cd;color:#8a5f05;box-shadow:inset 0 -3px 0 rgba(224,169,28,.4)}
+.chip.flame{background:#ffe4d6;color:#b23c06;display:inline-flex;align-items:center;gap:5px}
+.chip.flame svg{width:16px;height:16px}
+.icon-btn{border:0;cursor:pointer;width:42px;height:42px;border-radius:13px;background:#e7f3ec;color:#14663c;
+display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #b9d8c4;transition:transform .1s,box-shadow .1s}
+.icon-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b9d8c4}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:16px;background:#dcebe1;border-radius:999px;overflow:hidden;box-shadow:inset 0 3px 6px rgba(0,0,0,.15);margin-bottom:20px}
+.bar>div{height:100%;width:0;border-radius:999px;transition:width .5s cubic-bezier(.2,1.3,.4,1);
+background:repeating-linear-gradient(45deg,#2e9e63 0 14px,#25c173 14px 28px);background-size:200% 100%;animation:stripes 1s linear infinite}
+@keyframes stripes{to{background-position:-40px 0}}
+.qwrap{animation:qIn .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes qIn{from{opacity:0;transform:translateX(-34px) rotateY(9deg)}to{opacity:1;transform:none}}
+.qtext{font-size:21.5px;line-height:2.15;font-weight:700;margin:0 0 22px;min-height:92px}
+.blank{display:inline-block;min-width:118px;border-bottom:4px dashed #e0a91c;color:#b57f06;text-align:center;font-weight:900;padding:0 8px}
+.blank.filled{border-bottom-style:solid;color:#14663c;animation:pop .35s cubic-bezier(.2,2,.4,1)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.opts{display:flex;flex-direction:column;gap:13px;perspective:900px}
+.opt{position:relative;border:0;width:100%;text-align:right;font:inherit;cursor:pointer;min-height:62px;
+padding:13px 18px;border-radius:18px;background:linear-gradient(180deg,#fff,#eef6f1);color:#17301f;
+font-size:19.5px;font-weight:800;line-height:1.8;box-shadow:0 6px 0 #c3dccb,0 14px 22px rgba(20,80,50,.16);
+transition:transform .12s,box-shadow .12s,background .2s;animation:optIn .45s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes optIn{from{opacity:0;transform:translateY(22px) rotateX(-18deg)}to{opacity:1;transform:none}}
+.opt:hover:not(:disabled){transform:translateY(-2px) rotateX(3deg)}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #c3dccb}
+.opt:disabled{cursor:default}
+.opt .key{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:9px;
+background:#e7f3ec;color:#14663c;font-size:15px;font-weight:900;margin-left:9px;vertical-align:middle}
+.opt.correct{background:linear-gradient(180deg,#37c978,#1e9e57);color:#fff;box-shadow:0 6px 0 #11663a,0 16px 28px rgba(30,158,87,.45);animation:winPulse .5s ease}
+.opt.correct .key{background:rgba(255,255,255,.3);color:#fff}
+@keyframes winPulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+.opt.wrong{background:linear-gradient(180deg,#f26d5b,#d63c28);color:#fff;box-shadow:0 6px 0 #8f2313}
+.opt.wrong .key{background:rgba(255,255,255,.3);color:#fff}
+.opt.dim{opacity:.45}
+.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(9px)}40%{transform:translateX(-9px)}60%{transform:translateX(6px)}80%{transform:translateX(-6px)}}
+.explain{display:none;margin:18px 0 4px;border-radius:18px;padding:16px 18px;background:#fff4e0;
+border:2px solid #f0cf8a;color:#5c3d04;font-size:17.5px;line-height:2;font-weight:600;
+box-shadow:0 6px 0 #ecd3a0;animation:explainIn .4s cubic-bezier(.2,1.5,.4,1)}
+.explain.show{display:block}
+@keyframes explainIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.explain b{color:#14663c}
+.explain .ttl{display:block;font-weight:900;color:#b23c06;font-size:18.5px;margin-bottom:2px}
+.big-btn{display:none;width:100%;min-height:62px;margin-top:16px;border:0;border-radius:18px;cursor:pointer;
+background:linear-gradient(180deg,#37c978,#1e9e57);color:#fff;font:inherit;font-size:20px;font-weight:900;
+box-shadow:0 7px 0 #11663a,0 18px 30px rgba(30,158,87,.4);transition:transform .1s,box-shadow .1s}
+.big-btn.show{display:block;animation:optIn .35s ease}
+.big-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #11663a}
+.ghost-btn{display:block;width:100%;min-height:58px;margin-top:13px;border:0;border-radius:18px;cursor:pointer;
+background:#fff;color:#14663c;font:inherit;font-size:18px;font-weight:900;box-shadow:0 6px 0 #c3dccb}
+.ghost-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c3dccb}
+.fly{position:fixed;z-index:50;font-weight:900;font-size:24px;color:#ffd95e;text-shadow:0 2px 8px rgba(0,0,0,.5);
+pointer-events:none;animation:flyUp 1s ease-out forwards}
+@keyframes flyUp{to{transform:translateY(-110px) scale(1.25);opacity:0}}
+.confetti{position:fixed;z-index:49;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:fall 1.15s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),240px) rotate(560deg);opacity:0}}
+.stars{display:flex;justify-content:center;gap:10px;margin:6px 0 2px}
+.stars svg{width:52px;height:52px;fill:#d9e6dd;stroke:#b9cec0;stroke-width:1.4;animation:starIn .6s cubic-bezier(.2,2,.4,1) backwards}
+.stars svg.on{fill:#f5b81e;stroke:#c47f0a;filter:drop-shadow(0 6px 10px rgba(245,184,30,.55))}
+@keyframes starIn{from{opacity:0;transform:scale(0) rotate(-50deg)}to{opacity:1;transform:none}}
+.final-score{text-align:center;font-size:46px;font-weight:900;color:#14663c;margin:4px 0 0;line-height:1.5}
+.final-pct{text-align:center;font-size:21px;color:#b57f06;font-weight:900}
+.encourage{text-align:center;font-size:18.5px;line-height:2;margin:8px 0 6px;font-weight:600}
+.statgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 4px}
+.stat{background:#eef6f1;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:inset 0 -4px 0 rgba(20,102,60,.15)}
+.stat b{display:block;font-size:21px;color:#14663c}
+.stat span{font-size:14px;color:#52705e;font-weight:700}
+.mistakes h3{font-size:19px;color:#a3271a;margin:20px 0 10px}
+.mistake{background:#fdf1ef;border:2px solid #f3cfc9;border-radius:16px;padding:13px 16px;margin-bottom:11px;
+font-size:16.5px;line-height:2;animation:optIn .4s ease backwards}
+.mistake b{color:#14663c}
+.mistake .yours{color:#a3271a;font-weight:800}
+.mistake .why{display:block;color:#5c3d04;background:#fff4e0;border-radius:11px;padding:7px 12px;margin-top:7px}
+.perfect{background:#e2f4e8;border-radius:16px;padding:18px;text-align:center;font-size:18.5px;font-weight:900;color:#14663c;line-height:2}
+@media (max-width:420px){h1{font-size:29px}.qtext{font-size:20px}.ch-name{font-size:17.5px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+<section id="start" class="screen">
+  <div class="hero">
+    <span class="badge">الْفَصْلُ الدِّرَاسِيُّ الْأَوَّلُ</span>
+    <h1>اِخْتِبَارُ مُصْطَلَحَاتِ<br>الرِّيَاضِيَّاتِ</h1>
+    <p class="sub">ثَانِي مُتَوَسِّط — اِخْتَرِ الْمُصْطَلَحَ الصَّحِيحَ لِإِكْمَالِ كُلِّ فَرَاغٍ، وَاجْمَعِ النِّقَاطَ وَحَافِظْ عَلَى سِلْسِلَتِكَ.</p>
+  </div>
+  <div class="menu" id="menu"></div>
+  <p class="hint">اِخْتَرْ «كُلَّ الْفُصُولِ» لِاخْتِبَارٍ شَامِلٍ، أَوْ تَدَرَّبْ عَلَى فَصْلٍ وَاحِدٍ فِي كُلِّ مَرَّةٍ.<br>الْأَسْئِلَةُ وَالْخِيَارَاتُ تُخْلَطُ فِي كُلِّ مَرَّةٍ.</p>
+</section>
+
+<section id="quiz" class="screen hidden">
+  <div class="panel" id="quizPanel">
+    <div class="toprow">
+      <span class="chip" id="counter"></span>
+      <span class="chip flame" id="streakChip"></span>
+      <span class="chip gold" id="liveScore"></span>
+      <span class="chip" id="timer"></span>
+      <button type="button" class="icon-btn" id="soundBtn" aria-label="الصوت"></button>
+      <button type="button" class="icon-btn" id="quitBtn" aria-label="العودة للفصول"></button>
+    </div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="qwrap" id="qwrap">
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="options"></div>
+    </div>
+    <div class="explain" id="explain"></div>
+    <button class="big-btn" id="nextBtn" type="button"></button>
+  </div>
+</section>
+
+<section id="result" class="screen hidden">
+  <div class="panel">
+    <div class="stars" id="stars"></div>
+    <div class="final-score" id="finalScore"></div>
+    <div class="final-pct" id="finalPct"></div>
+    <p class="encourage" id="encourage"></p>
+    <div class="statgrid">
+      <div class="stat"><b id="stPoints"></b><span>النِّقَاطُ</span></div>
+      <div class="stat"><b id="stStreak"></b><span>أَطْوَلُ سِلْسِلَةٍ</span></div>
+      <div class="stat"><b id="stTime"></b><span>الْوَقْتُ</span></div>
+    </div>
+    <div class="mistakes" id="mistakes"></div>
+    <button class="big-btn show" id="retryWrongBtn" type="button">تَدَرَّبْ عَلَى أَخْطَائِكَ فَقَطْ</button>
+    <button class="ghost-btn" id="againBtn" type="button">إِعَادَةُ الِاخْتِبَارِ</button>
+    <button class="ghost-btn" id="homeBtn" type="button">الْعَوْدَةُ لِلْفُصُولِ</button>
+  </div>
+</section>
+</div>
+<script>
+var CHAPTERS = [{"title": "الْفَصْلُ الْأَوَّلُ: الْجَبْرُ: الْأَعْدَادُ النِّسْبِيَّةُ", "bank": ["الْكَسْرُ الْعَشْرِيُّ الْمُنْتَهِي", "الْعَدَدُ النِّسْبِيُّ", "النَّظِيرُ الضَّرْبِيُّ", "الْقُوَى", "الْأُسُّ", "تَحْلِيلُ وَحَدَاتِ الْقِيَاسِ", "مَقْلُوبُ الْعَدَدِ", "الصِّيغَةُ الْقِيَاسِيَّةُ", "الصِّيغَةُ الْعِلْمِيَّةُ", "الْأَسَاسُ", "الْكَسْرُ الْعَشْرِيُّ الدَّوْرِيُّ"], "questions": [{"n": 1, "q": "عدد يمكن كتابته على صورة كسر بسطه ومقامه عددان صحيحان، والمقام لا يساوي صفرًا، يسمى .................... .", "a": "الْعَدَدُ النِّسْبِيُّ", "why": "لأن أي عدد يُكتب كسرًا بسطه ومقامه صحيحان والمقام لا يساوي صفرًا هو عدد نسبي."}, {"n": 2, "q": "كسر عشري له عدد محدد من المنازل العشرية، مثل ٠٫٢٥، يسمى .................... .", "a": "الْكَسْرُ الْعَشْرِيُّ الْمُنْتَهِي", "why": "لأن منازله العشرية تنتهي ولا تستمر إلى ما لا نهاية."}, {"n": 3, "q": "كسر عشري تتكرر فيه مجموعة من الأرقام بلا نهاية، يسمى .................... .", "a": "الْكَسْرُ الْعَشْرِيُّ الدَّوْرِيُّ", "why": "لأن أرقامه العشرية تتكرر بنمط ثابت بلا نهاية."}, {"n": 4, "q": "طريقة لاستعمال النسب في تحويل وحدة قياس إلى وحدة أخرى تسمى .................... .", "a": "تَحْلِيلُ وَحَدَاتِ الْقِيَاسِ", "why": "لأننا نستعمل النسب لتحويل الوحدات، مثل التحويل من متر إلى سنتيمتر."}, {"n": 5, "q": "إذا كان ناتج ضرب عددين يساوي ١، فإن كلًّا منهما يسمى .................... للآخر.", "a": "النَّظِيرُ الضَّرْبِيُّ", "why": "لأن حاصل ضرب العدد في نظيره الضربي يساوي واحدًا دائمًا."}, {"n": 6, "q": "العدد الذي ينتج عن تبادل موضعي البسط والمقام في كسر يسمى .................... .", "a": "مَقْلُوبُ الْعَدَدِ", "why": "لأننا قلبنا الكسر: صار البسط مقامًا والمقام بسطًا."}, {"n": 7, "q": "عبارات رياضية تتكون من أساس وأس، مثل ٢ أس ٣، تسمى .................... .", "a": "الْقُوَى", "why": "لأن القوة تجمع الأساس والأس في عبارة واحدة تدل على الضرب المتكرر."}, {"n": 8, "q": "في القوة ٢ أس ٣، العدد ٢ الذي يتكرر ضربه في نفسه يسمى .................... .", "a": "الْأَسَاسُ", "why": "لأن الأساس هو العدد الذي يتكرر ضربه في نفسه."}, {"n": 9, "q": "في القوة ٢ أس ٣، العدد الصغير المكتوب في الأعلى ويدل على عدد مرات تكرار الضرب يسمى .................... .", "a": "الْأُسُّ", "why": "لأن الأس هو العدد الصغير في الأعلى، ويخبرنا كم مرة نضرب الأساس في نفسه."}, {"n": 10, "q": "كتابة العدد على صورة عدد بين ١ و١٠ مضروب في قوة للعدد ١٠ تسمى .................... .", "a": "الصِّيغَةُ الْعِلْمِيَّةُ", "why": "لأن الصيغة العلمية تكتب العدد الكبير أو الصغير باختصار باستعمال قوى العدد عشرة."}, {"n": 11, "q": "كتابة العدد بالطريقة المعتادة دون استعمال قوى العدد ١٠ تسمى .................... .", "a": "الصِّيغَةُ الْقِيَاسِيَّةُ", "why": "لأنها الكتابة المعتادة للعدد دون قوى العدد عشرة."}], "count": 11}, {"title": "الْفَصْلُ الثَّانِي: الْأَعْدَادُ الْحَقِيقِيَّةُ وَنَظَرِيَّةُ فِيثَاغُورَس", "bank": ["الْإِحْدَاثِيُّ السِّينِيُّ", "السَّاقَانِ", "قَانُونُ نُقْطَةِ الْمُنْتَصَفِ", "الْمَسَافَةُ بَيْنَ نُقْطَتَيْنِ", "الْمُرَبَّعُ الْكَامِلُ", "أَرْبَاعُ الْمُسْتَوَى الْإِحْدَاثِيِّ", "إِشَارَةُ الْجَذْرِ", "الْمَقْطَعُ السِّينِيُّ", "نَظَرِيَّةُ فِيثَاغُورَس", "الْعَدَدُ الْحَقِيقِيُّ", "مِحْوَرُ السِّينَاتِ", "الْمُسْتَوَى الْإِحْدَاثِيُّ", "الْعَدَدُ غَيْرُ النِّسْبِيِّ", "عَكْسُ نَظَرِيَّةِ فِيثَاغُورَس", "نُقْطَةُ الْأَصْلِ", "الْجَذْرُ التَّرْبِيعِيُّ", "الزَّوْجُ الْمُرَتَّبُ", "مِحْوَرُ الصَّادَاتِ", "الْإِحْدَاثِيُّ الصَّادِيُّ", "الْوَتَرُ", "الْمَقْطَعُ الصَّادِيُّ"], "questions": [{"n": 12, "q": "ناتج ضرب عدد صحيح في نفسه، مثل ٢٥، يسمى .................... .", "a": "الْمُرَبَّعُ الْكَامِلُ", "why": "لأن المربع الكامل ينتج من ضرب عدد صحيح في نفسه، مثل خمسة في خمسة."}, {"n": 13, "q": "العدد الذي إذا ضرب في نفسه أعطى العدد الأصلي يسمى .................... لذلك العدد.", "a": "الْجَذْرُ التَّرْبِيعِيُّ", "why": "لأن الجذر التربيعي هو العدد الذي إذا ضربناه في نفسه أعطانا العدد الأصلي."}, {"n": 14, "q": "الرمز المستعمل للدلالة على الجذر التربيعي يسمى .................... .", "a": "إِشَارَةُ الْجَذْرِ", "why": "لأن هذا الرمز هو علامة الجذر التي نكتبها قبل العدد."}, {"n": 15, "q": "عدد لا يمكن كتابته على صورة كسر، وتمثيله العشري غير منتهٍ وغير دوري، يسمى .................... .", "a": "الْعَدَدُ غَيْرُ النِّسْبِيِّ", "why": "لأن تمثيله العشري لا ينتهي ولا يتكرر، فلا يمكن كتابته كسرًا."}, {"n": 16, "q": "أي عدد نسبي أو غير نسبي يسمى .................... .", "a": "الْعَدَدُ الْحَقِيقِيُّ", "why": "لأن الأعداد الحقيقية تجمع النسبية وغير النسبية معًا."}, {"n": 17, "q": "الضلعان المكوّنان للزاوية القائمة في المثلث القائم الزاوية يسميان .................... .", "a": "السَّاقَانِ", "why": "لأن الساقين هما الضلعان اللذان يصنعان الزاوية القائمة."}, {"n": 18, "q": "الضلع المقابل للزاوية القائمة في المثلث القائم الزاوية يسمى .................... .", "a": "الْوَتَرُ", "why": "لأن الوتر يقابل الزاوية القائمة وهو أطول أضلاع المثلث القائم."}, {"n": 19, "q": "العلاقة التي تنص على أن مربع طول الوتر يساوي مجموع مربعي طولي الساقين في المثلث القائم تسمى .................... .", "a": "نَظَرِيَّةُ فِيثَاغُورَس", "why": "لأن نظرية فيثاغورس تربط مربع الوتر بمجموع مربعي الساقين."}, {"n": 20, "q": "العبارة التي تنص على أنه إذا كان مربع طول أطول ضلع في مثلث يساوي مجموع مربعي طولي الضلعين الآخرين فإن المثلث قائم الزاوية، تسمى .................... .", "a": "عَكْسُ نَظَرِيَّةِ فِيثَاغُورَس", "why": "لأننا نستعمل العلاقة نفسها بالعكس لنثبت أن المثلث قائم الزاوية."}, {"n": 21, "q": "نظام يتشكل من تقاطع خطي أعداد متعامدين ويستعمل لتعيين النقاط، يسمى .................... .", "a": "الْمُسْتَوَى الْإِحْدَاثِيُّ", "why": "لأن المستوى الإحداثي يتكون من محوري السينات والصادات المتعامدين."}, {"n": 22, "q": "نقطة تقاطع محوري السينات والصادات في المستوى الإحداثي تسمى .................... .", "a": "نُقْطَةُ الْأَصْلِ", "why": "لأن نقطة الأصل هي مكان تقاطع المحورين، وإحداثياها صفر وصفر."}, {"n": 23, "q": "خط الأعداد الرأسي في المستوى الإحداثي يسمى .................... .", "a": "مِحْوَرُ الصَّادَاتِ", "why": "لأن محور الصادات هو الخط الرأسي في المستوى الإحداثي."}, {"n": 24, "q": "خط الأعداد الأفقي في المستوى الإحداثي يسمى .................... .", "a": "مِحْوَرُ السِّينَاتِ", "why": "لأن محور السينات هو الخط الأفقي في المستوى الإحداثي."}, {"n": 25, "q": "الأجزاء الأربعة التي ينقسم إليها المستوى الإحداثي عند تقاطع المحورين تسمى .................... .", "a": "أَرْبَاعُ الْمُسْتَوَى الْإِحْدَاثِيِّ", "why": "لأن المحورين يقسمان المستوى إلى أربعة أرباع."}, {"n": 26, "q": "زوج من الأعداد، مثل (٣، ٢)، يستعمل لتعيين نقطة في المستوى الإحداثي ويسمى .................... .", "a": "الزَّوْجُ الْمُرَتَّبُ", "why": "لأن الزوج المرتب يحدد موقع النقطة بعددين: سيني ثم صادي."}, {"n": 27, "q": "العدد الأول في الزوج المرتب، ويدل على البعد الأفقي للنقطة عن نقطة الأصل، يسمى .................... .", "a": "الْإِحْدَاثِيُّ السِّينِيُّ", "why": "لأن الإحداثي السيني هو العدد الأول، ويدل على الحركة يمينًا أو يسارًا."}, {"n": 28, "q": "الاسم الآخر الذي يطلق على الإحداثي السيني هو .................... .", "a": "الْمَقْطَعُ السِّينِيُّ", "why": "لأن المقطع السيني اسم آخر للإحداثي السيني."}, {"n": 29, "q": "العدد الثاني في الزوج المرتب، ويدل على البعد الرأسي للنقطة عن نقطة الأصل، يسمى .................... .", "a": "الْإِحْدَاثِيُّ الصَّادِيُّ", "why": "لأن الإحداثي الصادي هو العدد الثاني، ويدل على الحركة لأعلى أو لأسفل."}, {"n": 30, "q": "الاسم الآخر الذي يطلق على الإحداثي الصادي هو .................... .", "a": "الْمَقْطَعُ الصَّادِيُّ", "why": "لأن المقطع الصادي اسم آخر للإحداثي الصادي."}, {"n": 31, "q": "طول القطعة المستقيمة الواصلة بين نقطتين في المستوى الإحداثي يسمى .................... .", "a": "الْمَسَافَةُ بَيْنَ نُقْطَتَيْنِ", "why": "لأن المسافة بين نقطتين هي طول القطعة المستقيمة الواصلة بينهما."}, {"n": 32, "q": "القانون المستعمل لإيجاد إحداثيي النقطة الواقعة في منتصف قطعة مستقيمة يسمى .................... .", "a": "قَانُونُ نُقْطَةِ الْمُنْتَصَفِ", "why": "لأن قانون نقطة المنتصف يعطينا إحداثيي النقطة الواقعة في وسط القطعة تمامًا."}], "count": 21}, {"title": "الْفَصْلُ الثَّالِثُ: التَّنَاسُبُ وَالتَّشَابُهُ", "bank": ["عَامِلُ الْمِقْيَاسِ", "ثَابِتُ التَّنَاسُبِ", "الضَّرْبُ التَّبَادُلِيُّ", "غَيْرُ مُتَنَاسِبٍ", "التَّصْغِيرُ", "الْعَلَاقَةُ الْخَطِّيَّةُ", "مَرْكَزُ التَّمَدُّدِ", "مُعَدَّلُ التَّغَيُّرِ", "مُتَنَاسِبٌ", "الْمُضَلَّعَاتُ الْمُتَشَابِهَةُ", "التَّطَابُقُ", "التَّمَدُّدُ", "الْمُضَلَّعُ", "الْقِيَاسُ غَيْرُ الْمُبَاشِرِ", "التَّنَاسُبُ", "التَّكْبِيرُ", "النِّسَبُ الْمُتَكَافِئَةُ", "الْأَجْزَاءُ الْمُتَنَاظِرَةُ", "الْمُعَدَّلُ الثَّابِتُ لِلتَّغَيُّرِ"], "questions": [{"n": 33, "q": "يقال عن كميتين إن إحداهما .................... مع الأخرى إذا كانت النسبة بين قيمهما المتناظرة ثابتة.", "a": "مُتَنَاسِبٌ", "why": "لأن النسبة بين القيم المتناظرة ثابتة لا تتغير."}, {"n": 34, "q": "العلاقة التي لا تكون فيها النسبة بين القيم المتناظرة ثابتة تسمى علاقة .................... .", "a": "غَيْرُ مُتَنَاسِبٍ", "why": "لأن النسبة بين القيم المتناظرة ليست ثابتة."}, {"n": 35, "q": "نسبة تصف مقدار تغير كمية ما بالنسبة إلى تغير كمية أخرى تسمى .................... .", "a": "مُعَدَّلُ التَّغَيُّرِ", "why": "لأن معدل التغير يقارن تغير كمية بتغير كمية أخرى."}, {"n": 36, "q": "علاقة يمثلها خط مستقيم في المستوى الإحداثي تسمى .................... .", "a": "الْعَلَاقَةُ الْخَطِّيَّةُ", "why": "لأن تمثيلها البياني خط مستقيم."}, {"n": 37, "q": "معدل التغير في العلاقة الخطية يكون ثابتًا، ويسمى .................... .", "a": "الْمُعَدَّلُ الثَّابِتُ لِلتَّغَيُّرِ", "why": "لأن معدل التغير في العلاقة الخطية يبقى ثابتًا دائمًا."}, {"n": 38, "q": "نسبتان أو أكثر تمثلان القيمة نفسها تسمى .................... .", "a": "النِّسَبُ الْمُتَكَافِئَةُ", "why": "لأن النسب المتكافئة لها القيمة نفسها رغم اختلاف أعدادها."}, {"n": 39, "q": "معادلة تبين أن نسبتين أو معدلين متساويان تسمى .................... .", "a": "التَّنَاسُبُ", "why": "لأن التناسب معادلة تقول إن نسبتين متساويتان."}, {"n": 40, "q": "ضرب بسط إحدى النسبتين في مقام الأخرى لإيجاد قيمة مجهولة في تناسب يسمى .................... .", "a": "الضَّرْبُ التَّبَادُلِيُّ", "why": "لأننا نضرب بسط نسبة في مقام الأخرى لحل التناسب وإيجاد المجهول."}, {"n": 41, "q": "العدد الثابت الذي يمثل النسبة بين كميتين متناسبتين يسمى .................... .", "a": "ثَابِتُ التَّنَاسُبِ", "why": "لأن ثابت التناسب هو العدد الثابت الذي يربط الكميتين المتناسبتين."}, {"n": 42, "q": "شكل مغلق يتكون من قطع مستقيمة تتقاطع في نهاياتها فقط يسمى .................... .", "a": "الْمُضَلَّعُ", "why": "لأن المضلع شكل مغلق أضلاعه قطع مستقيمة."}, {"n": 43, "q": "مضلعات لها الشكل نفسه، زواياها المتناظرة متطابقة وأطوال أضلاعها المتناظرة متناسبة، تسمى .................... .", "a": "الْمُضَلَّعَاتُ الْمُتَشَابِهَةُ", "why": "لأن المضلعات المتشابهة لها الشكل نفسه وإن اختلف الحجم."}, {"n": 44, "q": "الأضلاع والزوايا المتقابلة في مواضعها في شكلين متشابهين تسمى .................... .", "a": "الْأَجْزَاءُ الْمُتَنَاظِرَةُ", "why": "لأن الأجزاء المتناظرة هي التي تقابل بعضها في الشكلين المتشابهين."}, {"n": 45, "q": "تساوي قياسات الزوايا أو أطوال الأضلاع يسمى .................... .", "a": "التَّطَابُقُ", "why": "لأن التطابق يعني التساوي تمامًا في القياس."}, {"n": 46, "q": "النسبة بين طولي ضلعين متناظرين في مضلعين متشابهين تسمى .................... .", "a": "عَامِلُ الْمِقْيَاسِ", "why": "لأن عامل المقياس هو نسبة طولي ضلعين متناظرين."}, {"n": 47, "q": "تحويل هندسي يكبّر الشكل أو يصغّره بنسبة معينة مع بقاء شكله كما هو، يسمى .................... .", "a": "التَّمَدُّدُ", "why": "لأن التمدد يكبّر الشكل أو يصغّره دون تغيير شكله."}, {"n": 48, "q": "النقطة الثابتة التي يتم التمدد بالنسبة إليها تسمى .................... .", "a": "مَرْكَزُ التَّمَدُّدِ", "why": "لأن مركز التمدد هو النقطة الثابتة التي يتم التمدد بالنسبة إليها."}, {"n": 49, "q": "تمدد يكون فيه عامل المقياس أكبر من ١ يسمى .................... .", "a": "التَّكْبِيرُ", "why": "لأن عامل المقياس أكبر من واحد، فيكبر الشكل."}, {"n": 50, "q": "تمدد يكون فيه عامل المقياس بين صفر و١ يسمى .................... .", "a": "التَّصْغِيرُ", "why": "لأن عامل المقياس بين صفر وواحد، فيصغر الشكل."}, {"n": 51, "q": "استعمال أشكال متشابهة لإيجاد قياس يصعب قياسه مباشرة يسمى .................... .", "a": "الْقِيَاسُ غَيْرُ الْمُبَاشِرِ", "why": "لأننا نستعمل التشابه لقياس ما يصعب قياسه مباشرة، مثل ارتفاع مبنى."}], "count": 19}, {"title": "الْفَصْلُ الرَّابِعُ: النِّسْبَةُ الْمِئَوِيَّةُ", "bank": ["النُّقْصَانُ الْمِئَوِيُّ", "الْأَعْدَادُ الْمُتَنَاغِمَةُ", "الرِّبْحُ", "الْخَصْمُ", "ثَمَنُ الْبَيْعِ", "الزِّيَادَةُ الْمِئَوِيَّةُ", "الْمُعَادَلَةُ الْمِئَوِيَّةُ", "التَّغَيُّرُ الْمِئَوِيُّ"], "questions": [{"n": 52, "q": "أعداد يسهل التعامل معها ذهنيًّا عند تقدير ناتج عملية حسابية تسمى .................... .", "a": "الْأَعْدَادُ الْمُتَنَاغِمَةُ", "why": "لأن الأعداد المتناغمة قريبة وسهلة الحساب ذهنيًّا."}, {"n": 53, "q": "المعادلة: الجزء يساوي النسبة المئوية مضروبة في الكل، المستعملة لإيجاد الجزء أو الكل أو النسبة، تسمى .................... .", "a": "الْمُعَادَلَةُ الْمِئَوِيَّةُ", "why": "لأن المعادلة المئوية تربط الجزء بالنسبة المئوية والكل."}, {"n": 54, "q": "نسبة مقدار التغير في كمية ما إلى مقدارها الأصلي تسمى .................... .", "a": "التَّغَيُّرُ الْمِئَوِيُّ", "why": "لأن التغير المئوي يقارن مقدار التغير بالمقدار الأصلي."}, {"n": 55, "q": "تغير مئوي يصف ازدياد كمية ما عن قيمتها الأصلية يسمى .................... .", "a": "الزِّيَادَةُ الْمِئَوِيَّةُ", "why": "لأن الكمية ازدادت عن قيمتها الأصلية."}, {"n": 56, "q": "تغير مئوي يصف تناقص كمية ما عن قيمتها الأصلية يسمى .................... .", "a": "النُّقْصَانُ الْمِئَوِيُّ", "why": "لأن الكمية نقصت عن قيمتها الأصلية."}, {"n": 57, "q": "الفرق بين ثمن بيع سلعة وثمن شرائها عندما يكون ثمن البيع أكبر يسمى .................... .", "a": "الرِّبْحُ", "why": "لأن الربح هو ما يزيد به ثمن البيع على ثمن الشراء."}, {"n": 58, "q": "المبلغ الذي يدفعه المشتري مقابل سلعة ما يسمى .................... .", "a": "ثَمَنُ الْبَيْعِ", "why": "لأن ثمن البيع هو ما يدفعه المشتري فعلًا."}, {"n": 59, "q": "المبلغ الذي يُطرح من السعر الأصلي لسلعة ما يسمى .................... .", "a": "الْخَصْمُ", "why": "لأن الخصم هو المبلغ المطروح من السعر الأصلي."}], "count": 8}, {"title": "الْفَصْلُ الْخَامِسُ: الْهَنْدَسَةُ وَالِاسْتِدْلَالُ الْمَكَانِيُّ", "bank": ["زَاوِيَةُ الدَّوَرَانِ", "الِانْعِكَاسُ", "الِانْسِحَابُ", "الزَّاوِيَتَانِ الْمُتَقَابِلَتَانِ بِالرَّأْسِ", "الصُّورَةُ", "التَّمَاثُلُ الدَّوَرَانِيُّ حَوْلَ نُقْطَةٍ", "الزَّوَايَا الْمُتَكَامِلَةُ", "الدَّوَرَانُ", "الزَّوَايَا الْمُتَنَاظِرَةُ", "الزَّوَايَا الْخَارِجِيَّةُ", "الزَّوَايَا الدَّاخِلِيَّةُ", "مِحْوَرُ التَّمَاثُلِ", "التَّحْوِيلُ الْهَنْدَسِيُّ", "الْمُضَلَّعُ الْمُنْتَظِمُ", "الزَّوَايَا الْمُتَتَامَّةُ", "مَرْكَزُ الدَّوَرَانِ", "الْمُسْتَقِيمَاتُ الْمُتَوَازِيَةُ", "الْمُضَلَّعَاتُ الْمُتَطَابِقَةُ", "الزَّوَايَا الْمُتَبَادِلَةُ خَارِجِيًّا", "الزَّاوِيَةُ الدَّاخِلِيَّةُ", "الزَّوَايَا الْمُتَبَادِلَةُ دَاخِلِيًّا", "الْمُسْتَقِيمَاتُ الْمُتَعَامِدَةُ", "اتِّجَاهُ الدَّوَرَانِ", "الْقَاطِعُ", "مِحْوَرُ الِانْعِكَاسِ", "التَّمَاثُلُ حَوْلَ مِحْوَرٍ"], "questions": [{"n": 60, "q": "زاويتان متقابلتان تتكونان عند تقاطع مستقيمين وقياساهما متساويان تسميان .................... .", "a": "الزَّاوِيَتَانِ الْمُتَقَابِلَتَانِ بِالرَّأْسِ", "why": "لأنهما متقابلتان عند تقاطع مستقيمين، وقياساهما متساويان دائمًا."}, {"n": 61, "q": "زاويتان مجموع قياسيهما ٩٠ درجة تسميان .................... .", "a": "الزَّوَايَا الْمُتَتَامَّةُ", "why": "لأن مجموع قياسي الزاويتين المتتامتين يساوي تسعين درجة."}, {"n": 62, "q": "زاويتان مجموع قياسيهما ١٨٠ درجة تسميان .................... .", "a": "الزَّوَايَا الْمُتَكَامِلَةُ", "why": "لأن مجموع قياسي الزاويتين المتكاملتين يساوي مئة وثمانين درجة."}, {"n": 63, "q": "مستقيمات تتقاطع مكوّنة زوايا قائمة تسمى .................... .", "a": "الْمُسْتَقِيمَاتُ الْمُتَعَامِدَةُ", "why": "لأن المستقيمات المتعامدة تتقاطع مكوّنة زوايا قائمة."}, {"n": 64, "q": "مستقيمات تقع في مستوى واحد ولا تتقاطع أبدًا تسمى .................... .", "a": "الْمُسْتَقِيمَاتُ الْمُتَوَازِيَةُ", "why": "لأن المستقيمات المتوازية لا تتقاطع أبدًا مهما امتدت."}, {"n": 65, "q": "مستقيم يقطع مستقيمين أو أكثر في نقاط مختلفة يسمى .................... .", "a": "الْقَاطِعُ", "why": "لأن القاطع يقطع مستقيمين أو أكثر في نقاط مختلفة."}, {"n": 66, "q": "الزوايا الواقعة بين مستقيمين يقطعهما قاطع تسمى .................... .", "a": "الزَّوَايَا الدَّاخِلِيَّةُ", "why": "لأن الزوايا الداخلية تقع بين المستقيمين."}, {"n": 67, "q": "الزوايا الواقعة خارج مستقيمين يقطعهما قاطع تسمى .................... .", "a": "الزَّوَايَا الْخَارِجِيَّةُ", "why": "لأن الزوايا الخارجية تقع خارج المستقيمين."}, {"n": 68, "q": "زاويتان داخليتان تقعان على جهتين مختلفتين من القاطع تسميان .................... .", "a": "الزَّوَايَا الْمُتَبَادِلَةُ دَاخِلِيًّا", "why": "لأنهما داخليتان وعلى جهتين مختلفتين من القاطع."}, {"n": 69, "q": "زاويتان خارجيتان تقعان على جهتين مختلفتين من القاطع تسميان .................... .", "a": "الزَّوَايَا الْمُتَبَادِلَةُ خَارِجِيًّا", "why": "لأنهما خارجيتان وعلى جهتين مختلفتين من القاطع."}, {"n": 70, "q": "زاويتان تقعان في الموضع نفسه بالنسبة إلى مستقيمين وقاطع لهما تسميان .................... .", "a": "الزَّوَايَا الْمُتَنَاظِرَةُ", "why": "لأنهما في الموضع نفسه بالنسبة إلى المستقيمين والقاطع."}, {"n": 71, "q": "الزاوية الواقعة داخل مضلع عند أحد رؤوسه تسمى .................... .", "a": "الزَّاوِيَةُ الدَّاخِلِيَّةُ", "why": "لأن الزاوية الداخلية تقع داخل المضلع عند أحد رؤوسه."}, {"n": 72, "q": "مضلع جميع أضلاعه متطابقة وجميع زواياه متطابقة يسمى .................... .", "a": "الْمُضَلَّعُ الْمُنْتَظِمُ", "why": "لأن أضلاعه كلها متطابقة وزواياه كلها متطابقة."}, {"n": 73, "q": "مضلعات أضلاعها المتناظرة متطابقة وزواياها المتناظرة متطابقة تسمى .................... .", "a": "الْمُضَلَّعَاتُ الْمُتَطَابِقَةُ", "why": "لأن أضلاعها وزواياها المتناظرة متطابقة، فهي متساوية تمامًا."}, {"n": 74, "q": "خاصية شكل يمكن طيّه على خط بحيث ينطبق نصفاه تمامًا تسمى .................... .", "a": "التَّمَاثُلُ حَوْلَ مِحْوَرٍ", "why": "لأن الشكل ينطبق على نفسه عند طيّه على محور التماثل."}, {"n": 75, "q": "الخط الذي يُطوى الشكل عليه فينطبق نصفاه يسمى .................... .", "a": "مِحْوَرُ التَّمَاثُلِ", "why": "لأن محور التماثل هو خط الطي الذي ينطبق عنده نصفا الشكل."}, {"n": 76, "q": "خاصية شكل ينطبق على نفسه عند تدويره حول نقطة بزاوية أقل من ٣٦٠ درجة تسمى .................... .", "a": "التَّمَاثُلُ الدَّوَرَانِيُّ حَوْلَ نُقْطَةٍ", "why": "لأن الشكل ينطبق على نفسه عند تدويره بزاوية أقل من دورة كاملة."}, {"n": 77, "q": "قياس الزاوية التي يدور بها شكل حول نقطة يسمى .................... .", "a": "زَاوِيَةُ الدَّوَرَانِ", "why": "لأن زاوية الدوران هي قياس مقدار ما دار به الشكل."}, {"n": 78, "q": "تحويل هندسي يقلب الشكل حول خط كما في المرآة يسمى .................... .", "a": "الِانْعِكَاسُ", "why": "لأن الانعكاس يقلب الشكل حول خط كما تفعل المرآة."}, {"n": 79, "q": "الخط الذي ينعكس الشكل حوله يسمى .................... .", "a": "مِحْوَرُ الِانْعِكَاسِ", "why": "لأن محور الانعكاس هو الخط الذي ينعكس الشكل حوله."}, {"n": 80, "q": "عملية تنقل شكلًا أو تغيّر موضعه أو حجمه للحصول على صورة له تسمى .................... .", "a": "التَّحْوِيلُ الْهَنْدَسِيُّ", "why": "لأن التحويل الهندسي ينقل الشكل أو يغيّر موضعه أو حجمه."}, {"n": 81, "q": "الشكل الناتج بعد إجراء تحويل هندسي على الشكل الأصلي يسمى .................... .", "a": "الصُّورَةُ", "why": "لأن الصورة هي الشكل الناتج بعد التحويل."}, {"n": 82, "q": "انتقال الشكل من موقع إلى آخر دون تدويره أو قلبه يسمى .................... .", "a": "الِانْسِحَابُ", "why": "لأن الانسحاب ينقل الشكل دون تدويره أو قلبه."}, {"n": 83, "q": "تحويل هندسي يدير الشكل حول نقطة ثابتة بزاوية معينة يسمى .................... .", "a": "الدَّوَرَانُ", "why": "لأن الدوران يدير الشكل حول نقطة ثابتة بزاوية معينة."}, {"n": 84, "q": "كون الدوران مع اتجاه حركة عقارب الساعة أو عكسه يسمى .................... .", "a": "اتِّجَاهُ الدَّوَرَانِ", "why": "لأن اتجاه الدوران يخبرنا هل الدوران مع عقارب الساعة أم عكسه."}, {"n": 85, "q": "النقطة الثابتة التي يدور الشكل حولها تسمى .................... .", "a": "مَرْكَزُ الدَّوَرَانِ", "why": "لأن مركز الدوران هو النقطة الثابتة التي يدور الشكل حولها."}], "count": 26}];
+var AR="٠١٢٣٤٥٦٧٨٩";
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(+d);});}
+function el(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var ICONS=[
+'<svg viewBox="0 0 24 24"><path d="M5 4l14 16M19 4L5 20"/><path d="M15 3h5v5"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M3 13h4l3 7 5-15h6"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><circle cx="7" cy="7" r="2.4"/><circle cx="17" cy="17" r="2.4"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="16.5" r="2.6"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 4v16M12 20l-4.5-8"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>'];
+var FLAME='<svg viewBox="0 0 24 24"><path fill="#e8590c" d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.6 6.5 13.4 4 12 2z"/></svg>';
+var STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+/* floating symbols */
+(function(){var syms=["π","√","∞","÷","×","△","○","□","∑","θ","٪","=","∠","²","³"],bg=el("bg");
+for(var i=0;i<26;i++){var s=document.createElement("span");s.className="sym";s.textContent=syms[i%syms.length];
+s.style.left=(Math.random()*96)+"%";s.style.fontSize=(22+Math.random()*46)+"px";
+s.style.animationDuration=(16+Math.random()*22)+"s";s.style.animationDelay=(-Math.random()*30)+"s";bg.appendChild(s);}})();
+/* sound */
+var soundOn=true;try{soundOn=localStorage.getItem("mathTermsSound")!=="off";}catch(e){}
+var AC=null;
+function beep(freq,dur,type,delay){if(!soundOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);
+o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur);}catch(e){}}
+function sndOk(){beep(660,.14,"sine",0);beep(880,.18,"sine",.09);beep(1320,.22,"sine",.18);}
+function sndNo(){beep(220,.25,"triangle",0);beep(165,.3,"triangle",.12);}
+function sndWin(){[523,659,784,1047].forEach(function(f,i){beep(f,.28,"sine",i*.13);});}
+function soundIcon(){el("soundBtn").innerHTML=soundOn?
+'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>':
+'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';}
+el("soundBtn").onclick=function(){soundOn=!soundOn;try{localStorage.setItem("mathTermsSound",soundOn?"on":"off");}catch(e){}soundIcon();if(soundOn)sndOk();};
+el("quitBtn").innerHTML='<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>';
+el("quitBtn").onclick=function(){stopTimer();buildMenu();show("start");};
+soundIcon();
+/* best scores */
+function loadBest(){try{return JSON.parse(localStorage.getItem("mathTermsBestV1")||"{}");}catch(e){return{};}}
+function saveBest(id,score,total){var b=loadBest(),pct=Math.round(score/total*100);
+if(!b[id]||pct>b[id].pct)b[id]={score:score,total:total,pct:pct};
+try{localStorage.setItem("mathTermsBestV1",JSON.stringify(b));}catch(e){}return b[id];}
+/* menu */
+function bestText(b,id){return b[id]?("أَفْضَلُ نَتِيجَةٍ: "+arNum(b[id].score)+" مِنْ "+arNum(b[id].total)+" ("+arNum(b[id].pct)+"٪)"):"لَمْ تُلْعَبْ بَعْدُ — اِبْدَأْ أَوَّلَ مَرَّةٍ";}
+function buildMenu(){var b=loadBest(),menu=el("menu");menu.innerHTML="";
+var total=CHAPTERS.reduce(function(s,c){return s+c.questions.length;},0);
+menu.appendChild(chCard("cAll",5,"كُلُّ الْفُصُولِ — اِخْتِبَارٌ شَامِلٌ",bestText(b,"all"),total,function(){startAll();},0));
+CHAPTERS.forEach(function(c,i){menu.appendChild(chCard("c"+i,i,c.title,bestText(b,"ch"+i),c.questions.length,function(){startChapter(i);},i+1));});
+attachTilt();}
+function chCard(cls,icon,name,best,count,fn,delay){var btn=document.createElement("button");btn.type="button";
+btn.className="ch-card "+cls;btn.style.animationDelay=(delay*0.09)+"s";
+btn.innerHTML='<span class="ch-ico">'+ICONS[icon]+'</span><span class="ch-txt"><span class="ch-name">'+esc(name)+
+'</span><span class="ch-best">'+esc(best)+'</span></span><span class="ch-cnt">'+arNum(count)+' سُؤَالًا</span>';
+btn.onclick=function(){beep(520,.1,"sine",0);fn();};return btn;}
+function attachTilt(){var cards=document.querySelectorAll(".ch-card");
+cards.forEach(function(card){
+function move(e){var r=card.getBoundingClientRect(),x,y;
+if(e.touches&&e.touches[0]){x=e.touches[0].clientX;y=e.touches[0].clientY;}else{x=e.clientX;y=e.clientY;}
+var px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;
+card.style.transform="rotateY("+(-px*13)+"deg) rotateX("+(py*11)+"deg) translateZ(8px)";}
+function reset(){card.style.transform="";}
+card.addEventListener("pointermove",move);card.addEventListener("pointerleave",reset);
+card.addEventListener("touchmove",move,{passive:true});card.addEventListener("touchend",reset);});}
+function show(id){["start","quiz","result"].forEach(function(s){el(s).classList.toggle("hidden",s!==id);});
+var sec=el(id);sec.classList.remove("screen");void sec.offsetWidth;sec.classList.add("screen");window.scrollTo(0,0);}
+/* quiz state */
+var currentSet=[],currentLabel="",currentId="",order=[],idx=0,score=0,points=0,streak=0,bestStreak=0,mistakes=[],answered=false,advanceTimer=null;
+var startTime=0,timerInt=null,elapsed=0;
+function chapterSet(c){return c.questions.map(function(q){return{q:q.q,a:q.a,why:q.why,bank:c.bank};});}
+function startAll(){var set=[];CHAPTERS.forEach(function(c){set=set.concat(chapterSet(c));});startQuiz(set,"كُلُّ الْفُصُولِ","all");}
+function startChapter(i){startQuiz(chapterSet(CHAPTERS[i]),CHAPTERS[i].title,"ch"+i);}
+function startQuiz(set,label,id){currentSet=set;currentLabel=label;currentId=id;
+order=shuffle(set.map(function(_,i){return i;}));idx=0;score=0;points=0;streak=0;bestStreak=0;mistakes=[];
+show("quiz");startTimer();renderQuestion();}
+function fmtTime(s){var m=Math.floor(s/60),ss=s%60;return arNum(m)+":"+(ss<10?"٠":"")+arNum(ss);}
+function startTimer(){stopTimer();startTime=Date.now();elapsed=0;el("timer").textContent=fmtTime(0);
+timerInt=setInterval(function(){elapsed=Math.floor((Date.now()-startTime)/1000);el("timer").textContent=fmtTime(elapsed);},500);}
+function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null;}
+function renderQuestion(){answered=false;clearTimeout(advanceTimer);
+var item=currentSet[order[idx]],total=order.length;
+el("counter").textContent="سُؤَالٌ "+arNum(idx+1)+" مِنْ "+arNum(total);
+el("liveScore").textContent="النِّقَاطُ: "+arNum(points);
+el("streakChip").innerHTML=FLAME+" "+arNum(streak);
+el("barFill").style.width=(idx/total*100)+"%";
+var qt=el("qtext");qt.innerHTML="";
+item.q.split(/\.{3,}/).forEach(function(part,i,arr){qt.appendChild(document.createTextNode(part));
+if(i<arr.length-1){var sp=document.createElement("span");sp.className="blank";sp.id="blank";sp.textContent="؟";qt.appendChild(sp);}});
+var pool=item.bank.filter(function(t){return t!==item.a;});
+var options=shuffle([item.a].concat(shuffle(pool).slice(0,3)));
+var box=el("options");box.innerHTML="";
+options.forEach(function(opt,i){var b=document.createElement("button");b.type="button";b.className="opt";
+b.style.animationDelay=(i*0.07)+"s";b.dataset.term=opt;
+b.innerHTML='<span class="key">'+arNum(i+1)+'</span>'+esc(opt);
+b.onclick=function(){answer(b,opt,item);};box.appendChild(b);});
+el("explain").className="explain";el("explain").innerHTML="";
+var nb=el("nextBtn");nb.className="big-btn";nb.textContent=(idx===total-1)?"عَرْضُ النَّتِيجَةِ":"التَّالِي";
+var qw=el("qwrap");qw.classList.remove("qwrap");void qw.offsetWidth;qw.classList.add("qwrap");}
+function confetti(x,y){var colors=["#37c978","#ffd95e","#2f7fd0","#d94f70","#8b5cf6"];
+for(var i=0;i<22;i++){var c=document.createElement("span");c.className="confetti";
+c.style.left=x+"px";c.style.top=y+"px";c.style.background=colors[i%colors.length];
+c.style.setProperty("--dx",(Math.random()*260-130)+"px");document.body.appendChild(c);
+(function(n){setTimeout(function(){n.remove();},1250);})(c);}}
+function flyPoints(btn,txt){var r=btn.getBoundingClientRect(),f=document.createElement("span");f.className="fly";
+f.textContent=txt;f.style.left=(r.left+r.width/2-30)+"px";f.style.top=(r.top-8)+"px";
+document.body.appendChild(f);setTimeout(function(){f.remove();},1050);}
+function answer(btn,chosen,item){if(answered)return;answered=true;
+var correct=chosen===item.a;
+document.querySelectorAll("#options .opt").forEach(function(b){b.disabled=true;
+if(b.dataset.term===item.a)b.classList.add("correct");
+else if(b===btn)b.classList.add("wrong");else b.classList.add("dim");});
+var blank=el("blank");if(blank){blank.textContent=item.a;blank.classList.add("filled");}
+el("barFill").style.width=((idx+1)/order.length*100)+"%";
+if(correct){score++;streak++;bestStreak=Math.max(bestStreak,streak);
+var gain=10+Math.min(streak-1,5)*2;points+=gain;sndOk();
+var r=btn.getBoundingClientRect();confetti(r.left+r.width/2,r.top);flyPoints(btn,"+"+arNum(gain));
+el("liveScore").textContent="النِّقَاطُ: "+arNum(points);
+el("streakChip").innerHTML=FLAME+" "+arNum(streak);
+advanceTimer=setTimeout(nextQuestion,1050);}
+else{streak=0;el("streakChip").innerHTML=FLAME+" "+arNum(0);sndNo();
+mistakes.push({item:item,chosen:chosen});
+var p=el("quizPanel");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake");
+var ex=el("explain");ex.innerHTML='<span class="ttl">لَيْسَتِ الْإِجَابَةَ الصَّحِيحَةَ</span>'+
+'الْمُصْطَلَحُ الصَّحِيحُ هُوَ: <b>'+esc(item.a)+'</b><br>'+esc(item.why);
+ex.className="explain show";el("nextBtn").classList.add("show");}}
+function nextQuestion(){clearTimeout(advanceTimer);
+if(idx<order.length-1){idx++;renderQuestion();}else showResult();}
+el("nextBtn").onclick=nextQuestion;
+document.addEventListener("keydown",function(e){
+if(el("quiz").classList.contains("hidden"))return;
+var n=parseInt(e.key,10);
+if(!answered&&n>=1&&n<=4){var btns=document.querySelectorAll("#options .opt");if(btns[n-1])btns[n-1].click();}
+else if(answered&&(e.key==="Enter"||e.key===" "||e.key==="ArrowLeft")){e.preventDefault();nextQuestion();}});
+function showResult(){stopTimer();elapsed=Math.floor((Date.now()-startTime)/1000);
+var total=order.length,pct=Math.round(score/total*100);
+if(currentId!=="wrong")saveBest(currentId,score,total);
+var stars=el("stars");stars.innerHTML="";
+var on=pct>=85?3:(pct>=60?2:(pct>=35?1:0));
+for(var i=0;i<3;i++){var d=document.createElement("span");d.innerHTML=STAR;
+var svg=d.firstChild;if(i<on)svg.classList.add("on");svg.style.animationDelay=(i*0.22)+"s";stars.appendChild(svg);}
+el("finalScore").textContent=arNum(score)+" مِنْ "+arNum(total);
+el("finalPct").textContent=arNum(pct)+"٪ — "+esc(currentLabel);
+el("encourage").textContent=pct===100?"رَائِعٌ جِدًّا! أَتْقَنْتَ جَمِيعَ الْمُصْطَلَحَاتِ، وَاصِلْ هَذَا التَّفَوُّقَ.":
+pct>=85?"مُمْتَازٌ! مُسْتَوَاكَ قَوِيٌّ، رَاجِعِ الْأَخْطَاءَ الْقَلِيلَةَ بِالْأَسْفَلِ لِتَصِلَ إِلَى الْعَلَامَةِ الْكَامِلَةِ.":
+pct>=70?"جَيِّدٌ جِدًّا! رَاجِعِ الْمُصْطَلَحَاتِ الَّتِي أَخْطَأْتَ فِيهَا ثُمَّ أَعِدِ الِاخْتِبَارَ.":
+pct>=50?"بِدَايَةٌ طَيِّبَةٌ! رَاجِعِ الْأَخْطَاءَ بِالْأَسْفَلِ وَحَاوِلْ مَرَّةً أُخْرَى، وَسَتَتَحَسَّنُ نَتِيجَتُكَ.":
+"لَا بَأْسَ، كُلُّ مُحَاوَلَةٍ تُقَرِّبُكَ مِنَ الْإِتْقَانِ. رَاجِعِ الْمُصْطَلَحَاتِ بِالْأَسْفَلِ ثُمَّ أَعِدِ الِاخْتِبَارَ.";
+el("stPoints").textContent=arNum(points);el("stStreak").textContent=arNum(bestStreak);el("stTime").textContent=fmtTime(elapsed);
+var box=el("mistakes");box.innerHTML="";
+if(mistakes.length===0){box.innerHTML='<div class="perfect">لَا تُوجَدُ أَخْطَاءُ — إِجَابَاتُكَ كُلُّهَا صَحِيحَةٌ!</div>';
+el("retryWrongBtn").classList.remove("show");}
+else{var h=document.createElement("h3");h.textContent="رَاجِعْ هَذِهِ الْمُصْطَلَحَاتِ ("+arNum(mistakes.length)+"):";box.appendChild(h);
+mistakes.forEach(function(m,i){var d=document.createElement("div");d.className="mistake";d.style.animationDelay=(i*0.06)+"s";
+var parts=m.item.q.split(/\.{3,}/);
+d.innerHTML=esc(parts[0])+"<b>"+esc(m.item.a)+"</b>"+esc(parts.slice(1).join(" "))+
+'<br>إِجَابَتُكَ: <span class="yours">'+esc(m.chosen)+'</span>'+
+'<span class="why">'+esc(m.item.why)+'</span>';box.appendChild(d);});
+el("retryWrongBtn").classList.add("show");}
+show("result");if(pct>=60){sndWin();confetti(window.innerWidth/2,140);}}
+el("retryWrongBtn").onclick=function(){var set=mistakes.map(function(m){return m.item;});
+if(set.length)startQuiz(set,"تَدْرِيبٌ عَلَى الْأَخْطَاءِ","wrong");};
+el("againBtn").onclick=function(){startQuiz(currentSet,currentLabel,currentId);};
+el("homeBtn").onclick=function(){buildMenu();show("start");};
+buildMenu();
+</script>
+</body>
+</html>
